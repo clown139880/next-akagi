@@ -65,13 +65,23 @@ const MobileNav = () => {
                   <nav className="fixed mt-8 h-full text-left">
                     {headerNavLinks.map((link) => (
                       <div key={link.title} className="px-12 py-4">
-                        <Link
-                          href={link.href}
-                          className="text-2xl font-bold tracking-widest text-gray-900 hover:text-primary-500 dark:text-gray-100 dark:hover:text-primary-400"
-                          onClick={onToggleNav}
-                        >
-                          {link.title}
-                        </Link>
+                        {link.raw ? (
+                          <a
+                            href={link.href}
+                            className="text-2xl font-bold tracking-widest text-gray-900 hover:text-primary-500 dark:text-gray-100 dark:hover:text-primary-400"
+                            onClick={onToggleNav}
+                          >
+                            {link.title}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            className="text-2xl font-bold tracking-widest text-gray-900 hover:text-primary-500 dark:text-gray-100 dark:hover:text-primary-400"
+                            onClick={onToggleNav}
+                          >
+                            {link.title}
+                          </Link>
+                        )}
                       </div>
                     ))}
                   </nav>

@@ -6,6 +6,11 @@ import { AnchorHTMLAttributes } from 'react'
 const CustomLink = ({ href, ...rest }: LinkProps & AnchorHTMLAttributes<HTMLAnchorElement>) => {
   const isInternalLink = href && href.startsWith('/')
   const isAnchorLink = href && href.startsWith('#')
+  const isStaticReport = href && href.startsWith('/report/')
+
+  if (isStaticReport) {
+    return <a className="break-words" href={href} {...rest} />
+  }
 
   if (isInternalLink) {
     return <Link className="break-words" href={href} {...rest} />
